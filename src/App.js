@@ -1,24 +1,27 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Login from "./pages/Login";
+import Dashboard from "./pages/Dashboard";
+import Items from "./pages/Items";
+import AddItem from "./pages/AddItem";
+import EditItem from "./pages/EditItem";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Routes>
+        {/* PUBLIC */}
+        <Route path="/login" element={<Login />} />
+
+        {/* PROTECTED */}
+        <Route element={<ProtectedRoute />}>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/items" element={<Items />} />
+          <Route path="/items/add" element={<AddItem />} />
+          <Route path="/items/edit/:id" element={<EditItem />} />
+        </Route>
+      </Routes>
+    </Router>
   );
 }
 
